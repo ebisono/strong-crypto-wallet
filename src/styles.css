@@ -1,0 +1,48 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@font-face {
+    font-family: 'Roboto';
+    src:
+        url('/assets/fonts/Roboto/Roboto-Italic-VariableFont_wdth,wght.ttf') format('ttf'),
+        url('/assets/fonts/Roboto/Roboto-VariableFont_wdth,wght.ttf') format('ttf');
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    font-family: Roboto;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(255, 140, 0, 0.45),
+            rgba(255, 140, 0, 0.15) 30%,
+            rgba(0, 0, 0, 0) 60%
+        ),
+        #0b0b0f;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+
+    background: url('assets/img/strong-box-1.png') center center;
+    background-size: 400px auto;
+
+    opacity: 0.1;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (min-width: 1410px) {
+    .container {
+        width: 1406px;
+        margin: 0 auto 40px;
+    }
+}

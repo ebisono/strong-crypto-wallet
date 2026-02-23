@@ -1,0 +1,70 @@
+<p class="text-2xl text-center font-semibold mb-5 text-orange-300">
+    Crear Cuenta Jerárquica Determinística (HD) ETH
+</p>
+<p class="text-sm text-center text-orange-200 leading-normal">
+    Visualiza un frase semilla (BIP-39) y multiples cuentas derivadas.
+    <span class="font-bold text-orange-300">No Compartas</span> tu frase ni claves privadas.
+</p>
+<form [formGroup]="mainForm">
+    <div class="grid grid-cols-12 gap-4 mb-7 mt-10">
+        <div class="md:col-span-9 col-span-12">
+            <label for="address_account" class="text-orange-200">Frase Semilla (BIP-39)</label>
+            <textarea
+                name="seedPhrase"
+                formControlName="seedPhrase"
+                id="seedPhrase"
+                class="glass-input mt-2 resize-none"
+                autocomplete="off"
+                rows="4"
+            ></textarea>
+        </div>
+        <div class="md:col-span-3 col-span-12">
+            <button
+                type="button"
+                class="py-3 px-4 rounded outline outline-2 outline-orange-300 text-orange-300 cursor-pointer w-full md:mt-8"
+            >
+                Copiar
+            </button>
+            <button
+                type="button"
+                class="py-3 px-4 rounded bg-orange-300 text-orange-900 cursor-pointer w-full mt-7"
+                (click)="createPhrase()"
+            >
+                Generar Frase
+            </button>
+        </div>
+        <div class="col-span-12">
+            <p class="text-center text-orange-200 text-sm">
+                Guarda tu frase semilla de forma offline
+                <span class="font-bold text-orange-300">Papel o Hardware.</span> Cualquier acceso a
+                ella controla tus fondos.
+            </p>
+        </div>
+    </div>
+</form>
+
+<div class="grid grid-cols-2 gap-4 mb-10">
+    <div class="md:col-span-1 col-span-2">
+        <p class="text-2xl md:text-left text-center font-semibold mb-5 text-orange-300">
+            Cuentas Derivadas
+        </p>
+    </div>
+    <div class="md:col-span-1 col-span-2 flex justify-end">
+        <button
+            type="button"
+            class="py-3 px-4 rounded bg-orange-300 text-orange-900 cursor-pointer w-full md:w-auto"
+            (click)="addAccount()"
+        >
+            Agregar Cuenta
+        </button>
+    </div>
+</div>
+
+@for (account of accounts; track account.index) {
+    <child-account
+        [index]="account.index"
+        [path]="account.path"
+        [address]="account.address"
+        [privateKey]="account.privateKey"
+    ></child-account>
+}

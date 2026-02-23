@@ -1,0 +1,79 @@
+<p class="text-2xl text-center font-semibold mb-5 text-orange-300">Crear Cuenta Simple ETH</p>
+<p class="text-sm text-center text-orange-200 leading-normal">
+    Aquí tendrás un espacio para visualizar la dirección y la clave de una cartera simple.<br />
+    Mantén tus claves seguras y <span class="font-bold text-orange-300">nunca</span> las compartas
+</p>
+<form [formGroup]="mainForm">
+    <div class="grid grid-cols-2 gap-7 mb-7 mt-10">
+        <div class="col-span-2">
+            <div class="flex justify-end">
+                <basic-button width="w-full md:w-auto" (click)="create()"
+                    >Generar Cuenta Aleatoria</basic-button
+                >
+            </div>
+        </div>
+        <div class="col-span-2">
+            <div class="flex justify-between items-center">
+                <div class="flex-[9] mr-4">
+                    <input-field
+                        label="Dirección De ETH"
+                        dataType="text"
+                        [control]="addressControl"
+                    ></input-field>
+                </div>
+                <div class="flex-[1] pt-8">
+                    <icon-button icon="copy" (click)="copyAddress()" type="outline"></icon-button>
+                </div>
+            </div>
+        </div>
+        @if (showLabelCopyAddress) {
+            <div class="col-span-2">
+                <p class="text-orange-300 text-xs text-center mb-4">
+                    Dirección de eth copiada satisfactoriamente!!!...
+                </p>
+            </div>
+        }
+        <div class="col-span-2">
+            <div class="flex justify-between items-center">
+                <div class="flex-[9] mr-4">
+                    <div class="flex justify-between items-center">
+                        <label for="private_key" class="text-orange-200">Clave Privada</label>
+                        <span
+                            class="text-orange-300 font-bold cursor-pointer hover:underline"
+                            (click)="setShowPrivateKey()"
+                            >Mostrar Clave</span
+                        >
+                    </div>
+                    <input-field
+                        [dataType]="showPrivateKey ? 'text' : 'password'"
+                        [control]="privateKeyControl"
+                    ></input-field>
+                </div>
+                <div class="flex-[1] pt-8">
+                    <icon-button
+                        icon="copy"
+                        (click)="copyPrivateKey()"
+                        type="outline"
+                    ></icon-button>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-2">
+            @if (showLabelCopyPrivateKey) {
+                <p class="text-orange-300 text-xs text-center mb-4">
+                    Clave privada copiada satisfactoriamente!!!...
+                </p>
+            }
+            <p class="md:text-xs text-sm text-center text-orange-200">
+                No compartas tu clave privada. Para producción usa almacenamiento seguro y hardware
+                wallets.
+            </p>
+        </div>
+        <div class="col-span-2">
+            <div class="flex justify-between items-center">
+                <basic-button type="outline" (click)="clearForm()">Limpiar</basic-button>
+                <basic-button type="outline" (click)="goToBack()">Volver Al Inicio</basic-button>
+            </div>
+        </div>
+    </div>
+</form>

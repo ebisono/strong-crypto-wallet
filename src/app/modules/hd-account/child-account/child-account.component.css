@@ -1,0 +1,26 @@
+.child-slide {
+    border: 1px solid #ffbe5a40;
+    border-radius: 15px;
+}
+
+/* Input Glass */
+.glass-input {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid #ffbe5a40;
+    border-radius: 14px;
+    /* rgba(255, 255, 255, 0.25) */
+
+    color: #ffb86a;
+    font-size: 16px;
+
+    /* box-shadow: 0 1px 32px rgba(0, 0, 0, 0.35); */
+
+    outline: none;
+    transition: all 0.25s ease;
+}

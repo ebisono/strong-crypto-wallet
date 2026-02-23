@@ -1,0 +1,9 @@
+@if (label) {
+    <label class="kt-form-label max-w-56 mb-3 text-orange-200">
+        {{ label }} {{ control.errors?.['required'] ? '*' : '' }}</label
+    >
+}
+<input class="glass-input mt-2" [type]="dataType" [placeholder]="example" [formControl]="control" />
+<!-- @if (control.invalid && control.touched) {
+    <p class="input-msg-error">{{ errorMessage }}</p>
+} -->

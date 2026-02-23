@@ -1,0 +1,10 @@
+<button
+    type="button"
+    [class]="hostClasses + ' py-3 px-4 rounded cursor-pointer ' + width"
+    [ngClass]="{
+        'bg-orange-300 text-orange-900': type === 'normal',
+        'outline outline-2 outline-orange-300 text-orange-300': type === 'outline',
+    }"
+>
+    <ng-content></ng-content>
+</button>

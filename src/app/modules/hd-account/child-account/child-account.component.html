@@ -1,0 +1,58 @@
+<div class="child-slide px-4 py-6 text-orange-200 md:text-sm text-xs mb-10">
+    <p class="mb-6">
+        Cuenta #{{ index }} - Ruta Sugerida:
+        <span class="font-bold text-orange-300">{{ path }}</span>
+    </p>
+
+    <div class="grid grid-cols-2 gap-7">
+        <div class="col-span-2">
+            <div class="flex justify-between items-center">
+                <div class="flex-[9] mr-4">
+                    <label for="address_account" class="text-orange-200"
+                        >Dirección De Ethereum</label
+                    >
+                    <input
+                        type="text"
+                        name="address_account"
+                        class="glass-input mt-2"
+                        [value]="address"
+                    />
+                </div>
+                <div class="flex-[1]">
+                    <button
+                        type="button"
+                        class="py-3 px-4 rounded outline outline-2 outline-orange-300 text-orange-300 cursor-pointer w-full mt-8"
+                    >
+                        Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-2">
+            <div class="flex justify-between items-center">
+                <div class="flex-[9] mr-4">
+                    <label for="private_key" class="text-orange-200">Clave Privada</label>
+                    <input
+                        type="password"
+                        name="private_key"
+                        class="glass-input mt-2"
+                        [value]="privateKey"
+                    />
+                </div>
+                <div class="flex-[1]">
+                    <button
+                        type="button"
+                        class="py-3 px-4 rounded outline outline-2 outline-orange-300 text-orange-300 cursor-pointer w-full mt-8"
+                    >
+                        Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-span-2">
+            <p class="text-center">
+                No compartas tu clave privada. Usa hardware wallets en producción.
+            </p>
+        </div>
+    </div>
+</div>
